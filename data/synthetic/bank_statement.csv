@@ -1,0 +1,6 @@
+transaction_id,date,amount,merchant
+TXN001,2026-08-01,500,ABC Store
+TXN002,2026-08-01,1200,XYZ Mart
+TXN003,2026-08-01,850,Cafe One
+TXN004,2026-08-02,1000,Book Hub
+TXN005,2026-08-02,1500,Tech Shop
