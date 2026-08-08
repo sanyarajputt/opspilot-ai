@@ -4,28 +4,38 @@ OpsPilot AI
 
 OpsPilot AI is an AI-powered merchant operations platform that automates transaction reconciliation, investigates payment exceptions using LLMs, and assists operations teams with explainable, human-in-the-loop decision support.
 
+![Python](https://img.shields.io/badge/Python-3.11-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
+![Gemini](https://img.shields.io/badge/Google-Gemini-orange)
+![License](https://img.shields.io/badge/License-MIT-green)
+##  Demo
 
-## 🎥 Demo
-
-📹 **Demo Video:** *https://youtu.be/0VRmgT-9Iw0*
+ **Demo Video:** *https://youtu.be/0VRmgT-9Iw0*
 
  **GitHub:** https://github.com/sanyarajputt/opspilot-ai
 
 ---
+## Major Achievments
 
+-  AI-assisted payment exception investigation
+-  Automated transaction reconciliation
+-  Explainable root cause analysis
+-  Confidence scoring
+-  Human-in-the-loop approval workflow
+-  Interactive Streamlit dashboard
 
 #  Features
 
 ### 🔍 Intelligent Reconciliation
 - Compares Bank Statement vs Gateway Transactions
 - Detects:
-  - ✅ Matched Transactions
-  - 💰 Amount Mismatches
-  - 📅 Date Mismatches
-  - ❌ Missing Bank Transactions
-  - ❌ Missing Gateway Transactions
+  -  Matched Transactions
+  -  Amount Mismatches
+  -  Date Mismatches
+  -  Missing Bank Transactions
+  -  Missing Gateway Transactions
 
-### 🤖 AI Investigation Agent
+###  AI Investigation Agent
 
 For every detected exception, OpsPilot AI automatically:
 
@@ -35,7 +45,7 @@ For every detected exception, OpsPilot AI automatically:
 - Recommends next actions
 - Assigns confidence scores
 
-### 👨‍💼 Human Review Dashboard
+###  Human Review Dashboard
 
 Operations teams can:
 
@@ -46,7 +56,7 @@ Operations teams can:
 
 ---
 
-# 🏗 System Architecture
+#  System Architecture
 
 ```text
                     CSV Upload
@@ -70,7 +80,7 @@ Operations teams can:
 
 ---
 
-# ⚙️ Workflow
+#  Workflow
 
 ```text
 Upload CSVs
@@ -99,7 +109,7 @@ Human Review
 
 ---
 
-# 🛠 Tech Stack
+# Tech Stack
 
 ### Backend
 
@@ -124,7 +134,7 @@ Human Review
 
 ---
 
-# 📂 Project Structure
+#  Project Structure
 
 ```text
 opspilot-ai/
@@ -153,7 +163,7 @@ README.md
 
 ---
 
-# 🚀 Getting Started
+#  Getting Started
 
 Clone the repository
 
@@ -181,7 +191,7 @@ streamlit run streamlit_app/app.py
 
 ---
 
-# 💡 Why OpsPilot AI?
+#  Why OpsPilot AI?
 
 Merchant operations teams spend significant time manually reconciling payments and investigating transaction discrepancies.
 
@@ -189,7 +199,7 @@ OpsPilot AI combines deterministic reconciliation with AI-powered investigation 
 
 ---
 
-# 🚀 Roadmap
+#  Roadmap
 
 - [ ] Streamlit Cloud deployment
 - [ ] Analytics dashboard
@@ -201,7 +211,7 @@ OpsPilot AI combines deterministic reconciliation with AI-powered investigation 
 
 ---
 
-# 🤝 Contributing
+#  Contributing
 
 Contributions, suggestions, and feedback are welcome. Feel free to open an issue or submit a pull request.
 
@@ -209,4 +219,4 @@ Contributions, suggestions, and feedback are welcome. Feel free to open an issue
 
 ---
 
-⭐ If you found this project interesting, consider starring the repository!
+ If you found this project interesting, please consider starring the repository :)
