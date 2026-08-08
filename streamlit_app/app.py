@@ -1,7 +1,10 @@
 import sys
 from shared.investigator.investigator import investigate
 from pathlib import Path
+import os
 
+
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 if str(PROJECT_ROOT) not in sys.path:
