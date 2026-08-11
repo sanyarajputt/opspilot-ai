@@ -1,9 +1,20 @@
+import os
+import sys
+
+sys.path.append(
+    os.path.dirname(
+        os.path.dirname(
+            os.path.dirname(os.path.abspath(__file__))
+        )
+    )
+)
+
 from shared.llm import llm
 from shared.models import (
     ReconciliationIssue,
     InvestigationResult,
 )
-from shared.policy import get_policy
+from shared.policy_retriever import retrieve_policy
 
 structured_llm = llm.with_structured_output(
     InvestigationResult
@@ -12,9 +23,18 @@ structured_llm = llm.with_structured_output(
 SYSTEM_PROMPT = """
 You are a Senior Merchant Operations Analyst.
 
-Use the provided policy while investigating.
+Investigate the transaction using ONLY:
+1. The transaction data provided.
+2. The retrieved policy evidence provided.
 
-Never invent facts.
+Do not invent facts or introduce unsupported explanations.
+
+For possible causes:
+- Only include causes explicitly supported by the transaction data or retrieved policy.
+- If the available evidence is insufficient to determine the root cause, say so.
+- Do not assume facts such as tips, POS errors, system failures, refunds, or fees unless supported by the provided evidence or policy.
+
+Your recommendation must be consistent with the retrieved policy.
 
 Return structured output.
 """
@@ -22,7 +42,16 @@ Return structured output.
 
 def investigate(issue: ReconciliationIssue):
 
-    policy = get_policy(issue.issue_type)
+    policy = retrieve_policy(
+    f"""
+    Issue type: {issue.issue_type}
+    Merchant: {issue.merchant}
+    Bank amount: {issue.bank_amount}
+    Gateway amount: {issue.gateway_amount}
+    Bank date: {issue.bank_date}
+    Gateway date: {issue.gateway_date}
+    """
+)
 
     prompt = f"""
 POLICY
