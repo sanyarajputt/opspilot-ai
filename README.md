@@ -59,23 +59,95 @@ Operations teams can:
 #  System Architecture
 
 ```text
-                    CSV Upload
-                         │
-      ┌──────────────────┴──────────────────┐
-      │                                     │
- Bank Statement                      Gateway Logs
-      │                                     │
-      └──────────────────┬──────────────────┘
-                         │
-                Reconciliation Engine
-                         │
-             Exception Detection Engine
-                         │
-                AI Investigation Agent
-                         │
-                 Decision Recommendation
-                         │
-              Human Review Dashboard
+                         ┌─────────────────────┐
+                         │   Bank Statement    │
+                         │        CSV          │
+                         └──────────┬──────────┘
+                                    │
+                                    │
+                         ┌───────── ▼──────────┐
+                         │   Gateway Logs      │
+                         │        CSV          │
+                         └──────────┬──────────┘
+                                    │
+                                    ▼
+                    ┌─────────────────────────────┐
+                    │   RECONCILIATION ENGINE     │
+                    │                             │
+                    │ • Match transaction IDs     │
+                    │ • Compare amounts           │
+                    │ • Compare dates             │
+                    │ • Detect missing records    │
+                    └──────────────┬──────────────┘
+                                   │
+                                   ▼
+                         ┌──────────────────┐
+                         │ EXCEPTION        │
+                         │ DETECTION        │
+                         └────────┬─────────┘
+                                  │
+                                  ▼
+                     ┌──────────────────────────┐
+                     │     RAG POLICY ENGINE    │
+                     │                          │
+                     │ Policy Documents         │
+                     │        ↓                 │
+                     │ Sentence Transformers    │
+                     │        ↓                 │
+                     │      ChromaDB            │
+                     │        ↓                 │
+                     │ Relevant Policy Chunks   │
+                     └────────────┬─────────────┘
+                                  │
+                                  ▼
+               ┌────────────────────────────────────┐
+               │        AI INVESTIGATOR             │
+               │          Gemini 2.5 Flash          │
+               │                                    │
+               │ Transaction Evidence               │
+               │          +                         │
+               │ Retrieved Policy Evidence          │
+               │          ↓                         │
+               │ Structured Investigation           │
+               └────────────────┬───────────────────┘
+                               │
+                               ▼
+              ┌────────────────────────────────────┐
+              │      INVESTIGATION RESULT          │
+              │                                    │
+              │ • Summary                          │
+              │ • Root Cause                       │
+              │ • Possible Causes                  │
+              │ • Recommendation                   │
+              │ • Confidence                       │
+              └────────────────┬───────────────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │   DECISION ENGINE    │
+                    │                      │
+                    │ Confidence / Policy  │
+                    │        ↓             │
+                    │ Auto-resolve OR      │
+                    │ Human Review         │
+                    └──────────┬───────────┘
+                               │
+                    ┌──────────┴───────────┐
+                    ▼                      ▼
+             ┌──────────────┐       ┌───────────────┐
+             │ AUTO-RESOLVE │       │ HUMAN REVIEW  │
+             └──────────────┘       └───────┬───────┘
+                                            │
+                                            ▼
+                                  ┌──────────────────┐
+                                  │  STREAMLIT UI    │
+                                  │                  │
+                                  │ Dashboard        │
+                                  │ Exception Queue  │
+                                  │ Investigation    │
+                                  │ Timeline         │
+                                  │ Decision         │
+                                  └──────────────────┘
 ```
 
 ---
@@ -83,28 +155,69 @@ Operations teams can:
 #  Workflow
 
 ```text
-Upload CSVs
-      │
-      ▼
-Load Transactions
-      │
-      ▼
-Reconcile Records
-      │
-      ▼
-Detect Exceptions
-      │
-      ▼
-AI Investigation
-      │
-      ▼
-Root Cause Analysis
-      │
-      ▼
-Decision Recommendation
-      │
-      ▼
-Human Review
+                    OPSPILOT WORKFLOW
+
+  Transaction Data
+        │
+        ▼
+┌──────────────────────┐
+│ Reconciliation Node  │
+│                      │
+│ Match transactions   │
+│ Detect exceptions    │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│ Exception Detected   │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│ Policy/RAG Node      │
+│                      │
+│ Query exception      │
+│ Embed query          │
+│ Search ChromaDB      │
+│ Retrieve policies    │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────┐
+│ AI Investigator Node │
+│                      │
+│ Gemini 2.5 Flash     │
+│ + transaction data   │
+│ + retrieved policy   │
+└──────────┬───────────┘
+           │
+           ▼
+┌──────────────────────────┐
+│ Structured Investigation │
+│                          │
+│ Summary                  │
+│ Root Cause               │
+│ Possible Causes          │
+│ Recommendation           │
+│ Confidence               │
+└────────────┬─────────────┘
+             │
+             ▼
+┌──────────────────────┐
+│  Decision Node       │
+│                      │
+│ Confidence threshold │
+└──────────┬───────────┘
+           │
+       ┌───┴────────────┐
+       ▼                ▼
+ HIGH CONFIDENCE    LOW CONFIDENCE
+       │                │
+       ▼                ▼
+ AUTO-RESOLVE       HUMAN REVIEW
+                         │
+                         ▼
+                   Operator Decision
 ```
 
 ---
