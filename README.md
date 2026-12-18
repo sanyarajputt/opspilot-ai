@@ -63,7 +63,7 @@ OpsPilot separates these responsibilities: conventional code identifies discrepa
 
 #  Features
 
-### 🔍 Intelligent Reconciliation
+###  Intelligent Reconciliation
 - Compares Bank Statement vs Gateway Transactions
 - Detects:
   -  Matched Transactions
