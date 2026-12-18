@@ -1,8 +1,26 @@
 OpsPilot AI
 
-### Enterprise AI Merchant Operations Platform
+### An AI-powered merchant operations and transaction investigation platform
 
-OpsPilot AI is an AI-powered merchant operations platform that automates transaction reconciliation, investigates payment exceptions using LLMs, and assists operations teams with explainable, human-in-the-loop decision support.
+OpsPilot is a multi-stage AI system designed to automate merchant transaction reconciliation, investigate payment exceptions, and assist operational decision-making.
+
+It combines deterministic reconciliation logic with LLM-powered investigation and retrieval-augmented generation (RAG) to identify discrepancies, retrieve relevant policies, generate structured root-cause analysis, and route cases based on confidence.
+
+The core principle: Deterministic systems handle financial validation; AI handles contextual investigation and decision support.
+
+#Key Capabilities
+
+Transaction Reconciliation: Matches bank and payment gateway records to identify discrepancies.
+
+Exception Detection: Identifies amount mismatches, date discrepancies and unmatched transactions.
+
+Policy Retrieval: Uses RAG to retrieve relevant operational policies.
+
+AI Investigation: Uses Gemini to analyse exceptions against transaction evidence and retrieved context.
+
+Confidence-Based Routing: Supports automated resolution and human review.
+
+Operational Dashboard: Provides visibility into reconciliation results and investigation outcomes.
 
 ![Python](https://img.shields.io/badge/Python-3.11-blue)
 ![Streamlit](https://img.shields.io/badge/Streamlit-App-red)
@@ -14,8 +32,27 @@ OpsPilot AI is an AI-powered merchant operations platform that automates transac
 
  **GitHub:** https://github.com/sanyarajputt/opspilot-ai
 
+
+ ## Engineering Decisions
+
+| Component | Design Decision | Purpose |
+|---|---|---|
+| Reconciliation | Deterministic Python logic | Ensure predictable financial matching |
+| LLM Investigation | Gemini 2.5 Flash | Interpret exceptions using contextual evidence |
+| Retrieval | RAG pipeline | Ground investigations in relevant policies |
+| Vector Database | ChromaDB | Store and retrieve policy embeddings |
+| Validation | Pydantic | Enforce structured output validation |
+| Orchestration | Python / LangGraph where implemented | Coordinate processing stages |
+| Interface | Streamlit | Expose operational insights |
+
+### Why Hybrid AI?
+
+Financial reconciliation requires deterministic and auditable logic. LLMs are better suited to contextual interpretation than exact financial matching.
+
+OpsPilot separates these responsibilities: conventional code identifies discrepancies, while the AI investigation layer helps explain them and recommend actions.
+
 ---
-## Major Achievments
+## Major Achievements
 
 -  AI-assisted payment exception investigation
 -  Automated transaction reconciliation
@@ -222,28 +259,17 @@ Operations teams can:
 
 ---
 
-# Tech Stack
+## Tech Stack
 
-### Backend
+- **Language:** Python
+- **LLM:** Google Gemini 2.5 Flash
+- **AI Frameworks:** LangChain, LangGraph (where implemented)
+- **Retrieval:** RAG, embeddings, ChromaDB
+- **Validation:** Pydantic
+- **Interface:** Streamlit
+- **Data Processing:** Pandas
+- **Testing:** Pytest
 
-- Python
-- Pandas
-- Pydantic
-
-### AI
-
-- Google Gemini
-- Prompt Engineering
-
-### Frontend
-
-- Streamlit
-
-### Development
-
-- Git
-- GitHub
-- VS Code
 
 ---
 
@@ -318,7 +344,7 @@ OpsPilot AI combines deterministic reconciliation with AI-powered investigation 
 - [ ] Analytics dashboard
 - [ ] Case history
 - [ ] PDF report export
-- [ ] LangGraph multi-agent orchestration
+- [ ] multi-agent orchestration
 - [ ] REST API
 - [ ] Role-based authentication
 
